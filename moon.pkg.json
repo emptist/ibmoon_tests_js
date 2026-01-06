@@ -1,0 +1,8 @@
+{
+    "import": [
+        {
+            "path": "emptist/ibmoonjs",
+            "alias": "lib"
+        }
+    ]
+}
