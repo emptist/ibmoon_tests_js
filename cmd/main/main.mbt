@@ -9,38 +9,38 @@ test "javascript_realworld_example" {
   
   // Create IB API instance
   println("Creating IB API instance...")
-  let api = lib::new_ib_api("127.0.0.1", 7496, 1)
+  let api = new_ib_api("127.0.0.1", 7496, 1)
   println("✓ IB API instance created")
   println("")
   
   // Try to connect
   println("Attempting to connect to IB TWS/Gateway...")
-  match lib::api_connect(api) {
+  match api_connect(api) {
     Ok(api) => {
       println("✓ Connected to IB API successfully!")
       println("")
       
       // Example 1: Get Managed Accounts
       println("--- Example 1: Get Managed Accounts ---")
-      let api = lib::on_managed_accounts(api, fn(accounts : String) {
+      let api = on_managed_accounts(api, fn(accounts : String) {
         println("  Managed Accounts: " + accounts)
       })
       
-      match lib::get_managed_accounts(api) {
+      match get_managed_accounts(api) {
         Ok(_) => {
           println("  ✓ Managed accounts requested")
           
           // Process messages
           for i = 0; i < 10; i = i + 1 {
-            match lib::api_process_messages(api) {
+            match api_process_messages(api) {
               Ok(_) => {}
-              Err(e) => {
+              Err(_e) => {
                 // Ignore errors during message processing
               }
             }
           }
         }
-        Err(e) => {
+        Err(_) => {
           println("  ✗ Failed")
         }
       }
@@ -48,25 +48,25 @@ test "javascript_realworld_example" {
       
       // Example 2: Get Account Summary
       println("--- Example 2: Get Account Summary ---")
-      let api = lib::on_account_summary(api, fn(req_id : Int, account : String, tag : String, value : String, currency : String) {
+      let api = on_account_summary(api, fn(_req_id : Int, account : String, tag : String, value : String, currency : String) {
         println("  Account: " + account + " | " + tag + " = " + value + " " + currency)
       })
       
-      match lib::get_account_summary(api, "$LEDGER") {
+      match get_account_summary(api, "$LEDGER") {
         Ok(_) => {
           println("  ✓ Account summary requested")
           
           // Process messages
           for i = 0; i < 15; i = i + 1 {
-            match lib::api_process_messages(api) {
+            match api_process_messages(api) {
               Ok(_) => {}
-              Err(e) => {
+              Err(_e) => {
                 // Ignore errors during message processing
               }
             }
           }
         }
-        Err(e) => {
+        Err(_) => {
           println("  ✗ Failed")
         }
       }
@@ -74,29 +74,29 @@ test "javascript_realworld_example" {
       
       // Example 3: Get Positions
       println("--- Example 3: Get Positions ---")
-      let api = lib::on_position(api, fn(account : String, contract : lib::Contract, position : Double, avg_cost : Double) {
+      let api = on_position(api, fn(account : String, contract : Contract, position : Double, avg_cost : Double) {
         let symbol = match contract.symbol {
           Some(s) => s
           None => "Unknown"
         }
-        println("  " + account + " | " + symbol + " | Position: " + double_to_string(position) + " | Avg Cost: " + double_to_string(avg_cost))
+        println("  " + account + " | " + symbol + " | Position: " + double_to_int(position).to_string() + " | Avg Cost: " + double_to_int(avg_cost).to_string())
       })
       
-      match lib::get_positions(api) {
+      match get_positions(api) {
         Ok(_) => {
           println("  ✓ Positions requested")
           
           // Process messages
           for i = 0; i < 15; i = i + 1 {
-            match lib::api_process_messages(api) {
+            match api_process_messages(api) {
               Ok(_) => {}
-              Err(e) => {
+              Err(_e) => {
                 // Ignore errors during message processing
               }
             }
           }
         }
-        Err(e) => {
+        Err(_) => {
           println("  ✗ Failed")
         }
       }
@@ -104,16 +104,16 @@ test "javascript_realworld_example" {
       
       // Disconnect
       println("Disconnecting from IB API...")
-      match lib::api_disconnect(api) {
+      match api_disconnect(api) {
         Ok(_) => {
           println("✓ Disconnected successfully")
         }
-        Err(e) => {
+        Err(_) => {
           println("✗ Disconnect failed")
         }
       }
     }
-    Err(e) => {
+    Err(_) => {
       println("✗ Connection failed")
       println("")
       println("JavaScript/Node.js Target Notes:")

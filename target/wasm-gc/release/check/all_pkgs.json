@@ -14,11 +14,6 @@
       "root": "emptist/ibmoonjs",
       "rel": "",
       "artifact": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/target/wasm-gc/release/check/.mooncakes/emptist/ibmoonjs/ibmoonjs.mi"
-    },
-    {
-      "root": "emptist/ibmoonjs",
-      "rel": "cmd/main",
-      "artifact": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/target/wasm-gc/release/check/.mooncakes/emptist/ibmoonjs/cmd/main/main.mi"
     }
   ]
 }
