@@ -7,99 +7,114 @@ test "javascript_realworld_example" {
   println("Library: ibmoonjs")
   println("")
   
-  // Import ibmoonjs library
-  use lib "username/ibmoonjs"
-  
-  // Create client configuration
-  println("Creating client configuration...")
-  let config = lib::connection_config("127.0.0.1", 7496, 1, None)
-  let client = lib::new_client(config)
-  println("✓ Client configuration created")
+  // Create IB API instance
+  println("Creating IB API instance...")
+  let api = lib::new_ib_api("127.0.0.1", 7496, 1)
+  println("✓ IB API instance created")
   println("")
   
   // Try to connect
   println("Attempting to connect to IB TWS/Gateway...")
-  match lib::client_connect(client) {
-    Ok(client) => {
+  match lib::api_connect(api) {
+    Ok(api) => {
       println("✓ Connected to IB API successfully!")
       println("")
       
       // Example 1: Get Managed Accounts
       println("--- Example 1: Get Managed Accounts ---")
-      let client = lib::set_managed_accounts_callback(client, fn(accounts : String) {
+      let api = lib::on_managed_accounts(api, fn(accounts : String) {
         println("  Managed Accounts: " + accounts)
       })
       
-      match lib::req_managed_accounts(client) {
+      match lib::get_managed_accounts(api) {
         Ok(_) => {
           println("  ✓ Managed accounts requested")
           
           // Process messages
           for i = 0; i < 10; i = i + 1 {
-            let _ = lib::client_process_messages(client)
+            match lib::api_process_messages(api) {
+              Ok(_) => {}
+              Err(e) => {
+                // Ignore errors during message processing
+              }
+            }
           }
         }
         Err(e) => {
-          println("  ✗ Failed: " + lib::client_error_to_string(e))
+          println("  ✗ Failed")
         }
       }
       println("")
       
       // Example 2: Get Account Summary
       println("--- Example 2: Get Account Summary ---")
-      let client = lib::set_account_summary_callback(client, fn(req_id : Int, account : String, tag : String, value : String, currency : String) {
+      let api = lib::on_account_summary(api, fn(req_id : Int, account : String, tag : String, value : String, currency : String) {
         println("  Account: " + account + " | " + tag + " = " + value + " " + currency)
       })
       
-      match lib::req_account_summary(client, 1, "All", "$LEDGER") {
+      match lib::get_account_summary(api, "$LEDGER") {
         Ok(_) => {
           println("  ✓ Account summary requested")
           
           // Process messages
           for i = 0; i < 15; i = i + 1 {
-            let _ = lib::client_process_messages(client)
+            match lib::api_process_messages(api) {
+              Ok(_) => {}
+              Err(e) => {
+                // Ignore errors during message processing
+              }
+            }
           }
         }
         Err(e) => {
-          println("  ✗ Failed: " + lib::client_error_to_string(e))
+          println("  ✗ Failed")
         }
       }
       println("")
       
       // Example 3: Get Positions
       println("--- Example 3: Get Positions ---")
-      let client = lib::set_position_callback(client, fn(account : String, contract : lib::Contract, position : Double, avg_cost : Double) {
-        println("  " + account + " | " + lib::contract_symbol(contract) + " | Position: " + lib::double_to_string(position) + " | Avg Cost: " + lib::double_to_string(avg_cost))
+      let api = lib::on_position(api, fn(account : String, contract : lib::Contract, position : Double, avg_cost : Double) {
+        let symbol = match contract.symbol {
+          Some(s) => s
+          None => "Unknown"
+        }
+        println("  " + account + " | " + symbol + " | Position: " + double_to_string(position) + " | Avg Cost: " + double_to_string(avg_cost))
       })
       
-      match lib::req_positions(client) {
+      match lib::get_positions(api) {
         Ok(_) => {
           println("  ✓ Positions requested")
           
           // Process messages
           for i = 0; i < 15; i = i + 1 {
-            let _ = lib::client_process_messages(client)
+            match lib::api_process_messages(api) {
+              Ok(_) => {}
+              Err(e) => {
+                // Ignore errors during message processing
+              }
+            }
           }
         }
         Err(e) => {
-          println("  ✗ Failed: " + lib::client_error_to_string(e))
+          println("  ✗ Failed")
         }
       }
       println("")
       
       // Disconnect
       println("Disconnecting from IB API...")
-      match lib::client_disconnect(client) {
+      match lib::api_disconnect(api) {
         Ok(_) => {
           println("✓ Disconnected successfully")
         }
         Err(e) => {
-          println("✗ Disconnect failed: " + lib::client_error_to_string(e))
+          println("✗ Disconnect failed")
         }
       }
     }
     Err(e) => {
-      println("✗ Connection failed: " + lib::client_error_to_string(e))
+      println("✗ Connection failed")
       println("")
       println("JavaScript/Node.js Target Notes:")
       println("- Uses Node.js net module for socket communication")

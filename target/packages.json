@@ -1,8 +1,328 @@
 {
   "source_dir": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js",
   "name": "emptist/ibmoon_tests_js",
-  "packages": [],
-  "deps": [],
+  "packages": [
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js",
+      "root": "emptist/ibmoon_tests_js",
+      "rel": "",
+      "files": {},
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "emptist/ibmoonjs",
+          "alias": "lib",
+          "fspath": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs"
+        }
+      ],
+      "wbtest-deps": [],
+      "test-deps": [],
+      "artifact": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/target/wasm-gc/release/check/ibmoon_tests_js.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": false,
+      "root-path": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/cmd/main",
+      "root": "emptist/ibmoon_tests_js",
+      "rel": "cmd/main",
+      "files": {
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/cmd/main/main.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "emptist/ibmoonjs",
+          "alias": "lib",
+          "fspath": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs"
+        }
+      ],
+      "wbtest-deps": [],
+      "test-deps": [],
+      "artifact": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/target/wasm-gc/release/check/cmd/main/main.mi"
+    },
+    {
+      "is-main": false,
+      "is-third-party": true,
+      "root-path": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs",
+      "root": "emptist/ibmoonjs",
+      "rel": "",
+      "files": {
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/api.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/client.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/decoder.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/encoder.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/example_account_summary.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/example_connection.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/example_managed_accounts.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/example_positions.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/handlers.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/ibmoon.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/ibmoonjs.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/protocol.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/socket.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        },
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/test_integration_live_api.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/ibmoonjs_test.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "mbt-md-files": {
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/README.mbt.md": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "deps": [],
+      "wbtest-deps": [],
+      "test-deps": [],
+      "artifact": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/target/wasm-gc/release/check/.mooncakes/emptist/ibmoonjs/ibmoonjs.mi"
+    },
+    {
+      "is-main": true,
+      "is-third-party": true,
+      "root-path": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/cmd/main",
+      "root": "emptist/ibmoonjs",
+      "rel": "cmd/main",
+      "files": {
+        "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs/cmd/main/main.mbt": {
+          "backend": [
+            "Wasm",
+            "WasmGC",
+            "Js",
+            "Native",
+            "LLVM"
+          ],
+          "optlevel": [
+            "Release",
+            "Debug"
+          ]
+        }
+      },
+      "wbtest-files": {},
+      "test-files": {},
+      "mbt-md-files": {},
+      "deps": [
+        {
+          "path": "emptist/ibmoonjs",
+          "alias": "lib",
+          "fspath": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/.mooncakes/emptist/ibmoonjs"
+        }
+      ],
+      "wbtest-deps": [],
+      "test-deps": [],
+      "artifact": "/Users/jk/gits/hub/langs/moonbit/ibmoon_tests_js/target/wasm-gc/release/check/.mooncakes/emptist/ibmoonjs/cmd/main/main.mi"
+    }
+  ],
+  "deps": [
+    "emptist/ibmoonjs"
+  ],
   "backend": "wasm-gc",
   "opt_level": "release",
   "source": null

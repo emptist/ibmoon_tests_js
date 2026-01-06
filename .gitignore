@@ -1,0 +1,15 @@
+# MoonBit build artifacts
+target/
+.mooncakes/
+
+# Dependency directories
+target/packages.json
+target/wasm-gc/release/check/all_pkgs.json
+target/wasm-gc/release/check/check.moon_db
+target/wasm-gc/release/check/.mooncakes/
+target/wasm-gc/release/check/cmd/
+target/js/
+
+# Interface files
+*.mi
+*.mbti
