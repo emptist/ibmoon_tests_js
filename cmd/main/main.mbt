@@ -79,7 +79,7 @@ test "javascript_realworld_example" {
           Some(s) => s
           None => "Unknown"
         }
-        println("  " + account + " | " + symbol + " | Position: " + double_to_int(position).to_string() + " | Avg Cost: " + double_to_int(avg_cost).to_string())
+        println("  " + account + " | " + symbol + " | Position: " + position.to_string() + " | Avg Cost: " + avg_cost.to_string())
       })
       
       match get_positions(api) {

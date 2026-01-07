@@ -2,7 +2,7 @@
   "name": "emptist/ibmoon_tests_js",
   "version": "0.1.0",
   "deps": {
-    "emptist/ibmoonjs": "0.2.4"
+    "emptist/ibmoonjs": "0.2.7"
   },
   "readme": "README.md",
   "repository": "https://github.com/emptist/ibmoon_tests_js",
